@@ -17,8 +17,11 @@ from bs4 import BeautifulSoup, Comment
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 SITE = "https://coastl.de"
-VERSION = "9"  # bei Änderungen an CSS oder Skripten erhöhen
+VERSION = "10"  # bei Änderungen an CSS oder Skripten erhöhen
 LANGS = ("de", "en")
+# True: statt der Inhaltsseiten nur einen Wartungshinweis ausliefern (Impressum und Datenschutz bleiben).
+# Zum Wiedereinschalten auf False setzen, neu bauen und pushen.
+WARTUNG = True
 OG_DEFAULT = "/images/og-coastl.jpg"
 LINKEDIN = "https://www.linkedin.com/in/winny-hohensee-b015a3213/"
 
@@ -81,6 +84,9 @@ ATTR_EN = {
     "Inhalt": "Contents",
     "coastl – Startseite": "coastl – home",
 }
+
+
+ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68081ad18bce4e16bca7c0dffae52b55"}'></script><!-- End Cloudflare Web Analytics -->"""
 
 
 def url(page, lang):
@@ -239,6 +245,42 @@ def build(page, lang):
     write(target, html.rstrip() + "\n")
 
 
+def wartung(page, lang):
+    """Hinweisseite anstelle einer Inhaltsseite. Ohne noindex, damit die Adressen in der Suche bleiben."""
+    write(ROOT / FILES[page][lang], f"""<!DOCTYPE html>
+<!-- Wartungshinweis, generiert mit _src/build.py (WARTUNG = True) -->
+<html lang="de" data-lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>coastl – vorübergehend nicht verfügbar</title>
+  <link rel="icon" type="image/png" href="/images/coastl_logo_dark.png">
+  <link rel="stylesheet" href="/style.css?v={VERSION}">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <span class="brand">
+      <img class="logo-light" src="/images/coastl_logo_dark.png" alt="" width="30" height="30">
+      <img class="logo-dark" src="/images/coastl_logo_lightblue.png" alt="" width="30" height="30">
+      <b>coastl</b>
+    </span>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap nf">
+    <h1>coastl ist vorübergehend nicht verfügbar.</h1>
+    <p class="lead" style="margin-top:18px">Anfragen gern an <a href="mailto:hohensee@coastl.de">hohensee@coastl.de</a>.</p>
+    <p class="lead" style="margin-top:28px" lang="en"><em>This website is temporarily unavailable. Inquiries: <a href="mailto:hohensee@coastl.de">hohensee@coastl.de</a>.</em></p>
+    <p style="margin-top:56px;font-size:13px"><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> · <a href="/en/legal-notice.html" lang="en">Legal Notice</a> · <a href="/en/privacy.html" lang="en">Privacy</a></p>
+  </div>
+</main>
+{ANALYTICS}
+</body>
+</html>
+""")
+
+
 def write(target, text):
     """Schreibt mit Wiederholung: Cloud-Laufwerke sperren Dateien gelegentlich kurz."""
     for attempt in range(10):
@@ -271,6 +313,13 @@ def sitemap():
 if __name__ == "__main__":
     for page in FILES:
         for lang in LANGS:
-            build(page, lang)
-    sitemap()
-    print(f"{len(FILES) * len(LANGS)} Seiten, sitemap.xml und robots.txt erzeugt")
+            if WARTUNG and page not in NOINDEX:
+                wartung(page, lang)
+            else:
+                build(page, lang)
+    if WARTUNG:
+        # sitemap.xml bleibt unverändert, damit Suchmaschinen nicht zum Neulesen angestoßen werden
+        print("WARTUNG: Hinweisseiten erzeugt, Impressum und Datenschutz unverändert gebaut")
+    else:
+        sitemap()
+        print(f"{len(FILES) * len(LANGS)} Seiten, sitemap.xml und robots.txt erzeugt")

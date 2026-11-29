@@ -577,7 +577,7 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
 }
 
 /* --- 404 --------------------------------------------------------------- */
-.nf { padding: 96px 0 120px; }
+.nf { padding-top: 96px; padding-bottom: 120px; }
 .nf .code { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
 /* --- Druck ------------------------------------------------------------- */

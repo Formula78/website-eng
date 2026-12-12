@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup, Comment
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 SITE = "https://coastl.de"
-VERSION = "10"  # bei Änderungen an CSS oder Skripten erhöhen
+VERSION = "11"  # bei Änderungen an CSS oder Skripten erhöhen
 LANGS = ("de", "en")
 # True: statt der Inhaltsseiten nur einen Wartungshinweis ausliefern (Impressum und Datenschutz bleiben).
 # Zum Wiedereinschalten auf False setzen, neu bauen und pushen.
@@ -46,9 +46,9 @@ META = {
     },
     "referenzen": {
         "de": ("Referenz: 3,5-m-Propeller für Muskelkraftflugzeug | coastl",
-               "Aerodynamisch optimierter Propeller für das Human Powered Aircraft Libelle: 3,5 m Durchmesser, 800 g, mit CFD ausgelegt und aus Carbon gebaut."),
+               "Aerodynamisch optimierter Propeller für das Human Powered Aircraft Libelle: 3,5 m Durchmesser, 784 g, mit CFD ausgelegt und aus Carbon gebaut."),
         "en": ("Reference: 3.5 m Human-Powered Aircraft Propeller | coastl",
-               "Aerodynamically optimized propeller for the human-powered aircraft Libelle: 3.5 m diameter, 800 g, designed with CFD and built in carbon fiber."),
+               "Aerodynamically optimized propeller for the human-powered aircraft Libelle: 3.5 m diameter, 784 g, designed with CFD and built in carbon fiber."),
         "image": "/images/bg1.jpg",
     },
     "ueber-mich": {
@@ -59,9 +59,9 @@ META = {
     },
     "kontakt": {
         "de": ("Projekt anfragen: Strömung, Propeller, Foils | coastl",
-               "Beschreiben Sie kurz Ihr Vorhaben: erste Einschätzung kostenlos, Angebot zum Festpreis. Für private Projekte und Bootsbauer, Ingenieur aus Kiel."),
+               "Beschreiben Sie kurz Ihr Vorhaben: erste Einschätzung kostenlos, Angebot zum Festpreis. Für private und gewerbliche Projekte, Ingenieur aus Kiel."),
         "en": ("Start a Project: Flow, Propellers, Foils | coastl",
-               "Briefly describe your project: free first assessment, fixed-price quote. For private projects and boat builders, engineering from Kiel, Germany."),
+               "Briefly describe your project: free first assessment, fixed-price quote. For private and commercial projects, engineering from Kiel, Germany."),
     },
     "impressum": {"de": ("Impressum | coastl", ""), "en": ("Legal Notice | coastl", "")},
     "datenschutz": {"de": ("Datenschutzerklärung | coastl", ""), "en": ("Privacy Policy | coastl", "")},
@@ -75,8 +75,8 @@ ATTR_EN = {
     "Fertig belegte Formen für Druck- und Saugseite": "Molds for pressure and suction side with plies in place",
     "Laminieren einer Blatthälfte in der Negativform": "Laminating a blade half in the female mold",
     "Winny Hohensee": "Winny Hohensee",
-    "Animation der Rechengeometrie: Propeller dreht sich, mit Rumpf, ohne Tragflügel":
-        "Animation of the analysis geometry: rotating propeller with fuselage, without wing",
+    "Animation der Rechengeometrie: Propeller dreht sich, mit Cockpit, Strebe und Antriebswelle, ohne Tragflügel":
+        "Animation of the analysis geometry: rotating propeller with cockpit, strut and drive shaft, without wing",
     "Animierte Strömungssimulation eines Hydrofoils im unregelmäßigen Seegang mit schwankendem Druckfeld":
         "Animated flow simulation of a hydrofoil in irregular waves with a fluctuating pressure field",
     "Datenblatt": "Data sheet",

@@ -306,10 +306,9 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
 /* --- Angebot ---------------------------------------------------------- */
 .offers { border-top: 1px solid var(--rule-strong); margin-top: 28px; }
 .offer {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 300px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   gap: 12px 32px; padding: 30px 0; border-bottom: 1px solid var(--rule);
 }
-.offer .idx { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 4px; }
 .offer h3 { font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); margin-bottom: 10px; }
 .offer p { margin: 0; }
 .datasheet.mini { position: static; font-size: 12.5px; }
@@ -317,11 +316,11 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
   margin: 0; font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
   padding: 7px 12px; border-bottom: 1px solid var(--rule-strong); background: var(--paper-2); color: var(--ink);
 }
-.datasheet.mini dl > div { grid-template-columns: 92px minmax(0, 1fr); }
+.datasheet.mini dl > div { grid-template-columns: 100px minmax(0, 1fr); }
 .datasheet.mini dt, .datasheet.mini dd { padding: 7px 12px; }
 @media (max-width: 900px) {
-  .offer { grid-template-columns: 40px minmax(0, 1fr); }
-  .offer .datasheet.mini { grid-column: 2; margin-top: 8px; }
+  .offer { grid-template-columns: minmax(0, 1fr); }
+  .offer .datasheet.mini { margin-top: 8px; }
 }
 
 .tools { margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
@@ -329,13 +328,12 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
 .tools li:first-child { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
 
 .buildnote {
-  display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px 32px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 32px;
   padding: 22px 0; border-bottom: 1px solid var(--rule); background: transparent;
 }
-.buildnote .tag { grid-column: 2; margin: 0; font-size: 12px; }
-.buildnote p:not(.tag) { grid-column: 2; margin: 0; max-width: 70ch; }
+.buildnote .tag { margin: 0; font-size: 12px; }
+.buildnote p:not(.tag) { margin: 0; max-width: 70ch; }
 .buildnote strong { color: var(--ink); }
-@media (max-width: 900px) { .buildnote { grid-template-columns: 40px minmax(0, 1fr); } }
 
 /* --- Arbeitsweise ------------------------------------------------------ */
 .steps {
@@ -401,6 +399,8 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
 .closing p { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); margin-top: 14px; }
 .closing .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .closing .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.closing .btn.ghost { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 45%, var(--ink)); }
+.closing .btn.ghost:hover { background: transparent; color: var(--paper); border-color: var(--paper); }
 @media (max-width: 760px) { .closing .wrap { grid-template-columns: 1fr; } }
 
 /* --- Seitenkopf Unterseiten ------------------------------------------- */
@@ -449,7 +449,6 @@ p { margin: 0 0 1em; max-width: 68ch; color: var(--ink-2); }
 #prop-anim { width: 100%; aspect-ratio: 16 / 10; }
 #prop-anim img, #prop-anim video { display: block; width: 100%; height: 100%; object-fit: contain; }
 
-.more { padding: 56px 0 80px; border-top: 1px solid var(--rule); }
 
 /* --- Kontakt ----------------------------------------------------------- */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 64px; padding: 56px 0 88px; }

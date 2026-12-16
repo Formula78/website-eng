@@ -21,7 +21,7 @@ VERSION = "11"  # bei Änderungen an CSS oder Skripten erhöhen
 LANGS = ("de", "en")
 # True: statt der Inhaltsseiten nur einen Wartungshinweis ausliefern (Impressum und Datenschutz bleiben).
 # Zum Wiedereinschalten auf False setzen, neu bauen und pushen.
-WARTUNG = True
+WARTUNG = False
 OG_DEFAULT = "/images/og-coastl.jpg"
 LINKEDIN = "https://www.linkedin.com/in/winny-hohensee-b015a3213/"
 
